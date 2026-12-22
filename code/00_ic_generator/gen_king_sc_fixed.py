@@ -19,8 +19,14 @@ km     = 1.0E+03
 parser = argparse.ArgumentParser()
 parser.add_argument('--N', default=10455, help='TOTAL number of stars, held constant across models [integer]', type=int)
 parser.add_argument('--sfe', default=0.17, help='Target SFE (e.g., 0.15, 0.17, 0.20, 0.25, etc.)', type=float)
-parser.add_argument('--rnd_ps', default=0, choices=range(10), help='random seed [integer]', type=int)
-parser.add_argument('--rnd_imf', default=0, choices=range(10), help='random seed [integer]', type=int)
+parser.add_argument('--rnd_ps', default=0, type=int,
+                    help='realization index for phase-space sampling; any '
+                         'non-negative integer (indices 0-9 reproduce the '
+                         'original ten hardcoded seeds exactly) [integer]')
+parser.add_argument('--rnd_imf', default=0, type=int,
+                    help='realization index for the IMF; any non-negative '
+                         'integer (indices 0-9 reproduce the original ten '
+                         'hardcoded seeds exactly) [integer]')
 parser.add_argument('--W0', default=7.0, help='King model W0 [float]', type=float)
 parser.add_argument('--rc', default=None, help='King model core radius rc [pc]; used only if neither --lam nor --rh is given [float]', type=float)
 parser.add_argument('--rh', default=None, help='half-mass radius [pc]; used only if --lam is not given (default 1.0 if nothing is set) [float]', type=float)
@@ -71,12 +77,43 @@ def r_tid(M, R, V, g=G):
     return (g * M / ((4 - beta**2) * ome**2))**(1. / 3.)
 
 
-rnd_seed = np.array([41607809, 20601384, 56226667, 17886841, 79145889,
-                     82447603, 99438324, 94536542,  9673519, 12345678])
+# =========================================================================
+# SEEDS
+# =========================================================================
+# One table of N_SEEDS seeds, drawn once from a fixed master seed. --rnd_ps
+# and --rnd_imf are INDICES into this table, so a given index always means the
+# same cluster, and the table is trivially reproducible:
+#
+#     np.random.default_rng(42).integers(1, 2**31 - 1, size=1000)
+#
+# Raise N_SEEDS if you need more realizations; the existing entries do not
+# move, because the draw is sequential from a fixed generator. Do NOT change
+# _SEED_MASTER, which would renumber every index.
+#
+# Values are kept below 2**31 on purpose: agama.setRandomSeed() rejects
+# anything larger ("accepts only one integer argument >= 0").
+N_SEEDS = 1000
+_SEED_MASTER = 42
+_SEED_TABLE = np.random.default_rng(_SEED_MASTER).integers(
+    1, 2**31 - 1, size=N_SEEDS, dtype=np.int64)
+
+
+def seed_from_index(idx, label):
+    """Look up the seed for a realization index."""
+    if idx < 0 or idx >= N_SEEDS:
+        print(f"CRITICAL ERROR: --{label}={idx} is out of range; "
+              f"valid indices are 0..{N_SEEDS - 1}. "
+              f"Raise N_SEEDS in this script if you need more realizations.")
+        sys.exit(1)
+    return int(_SEED_TABLE[idx])
+
+
 rnd_ps  = args.rnd_ps
 rnd_imf = args.rnd_imf
-rnd_seed_ps  = rnd_seed[args.rnd_ps]
-rnd_seed_imf = rnd_seed[args.rnd_imf]
+rnd_seed_ps  = seed_from_index(rnd_ps,  'rnd_ps')
+rnd_seed_imf = seed_from_index(rnd_imf, 'rnd_imf')
+print(f"Seeds: rnd_ps={rnd_ps} -> {rnd_seed_ps}, "
+      f"rnd_imf={rnd_imf} -> {rnd_seed_imf}")
 
 Ms    = 1.0
 a     = 1.0  # Agama dimensionless scale
@@ -456,12 +493,22 @@ def gen_king_sc(tsf, sfe):
         sys.exit(1)
 
     # Output formatting
-    if args.lam > 0.0:
-        filenm = 'king_sc-%07d-%.2f-%d%d-%.2f-%.2f-%.3f-%.4f_W0-%.1f' % (
-            N_tot, sfe, rnd_ps, rnd_imf, m_norm / Msol, rh_phys, fb, args.lam, W0)
+    # Seed field: '%d%d' is ambiguous as soon as an index reaches two digits
+    # (ps=1,imf=23 and ps=12,imf=3 both give '123', so one model would
+    # silently overwrite the other). Keep the bare two-digit form while both
+    # indices are single digits, so no pre-existing filename changes, and
+    # switch to an underscore-separated form otherwise.
+    if rnd_ps < 10 and rnd_imf < 10:
+        seedtag = '%d%d' % (rnd_ps, rnd_imf)
     else:
-        filenm = 'king_sc-%07d-%.2f-%d%d-%.2f-%.2f-%.3f_W0-%.1f' % (
-            N_tot, sfe, rnd_ps, rnd_imf, m_norm / Msol, rh_phys, fb, W0)
+        seedtag = '%d_%d' % (rnd_ps, rnd_imf)
+
+    if args.lam > 0.0:
+        filenm = 'king_sc-%07d-%.2f-%s-%.2f-%.2f-%.3f-%.4f_W0-%.1f' % (
+            N_tot, sfe, seedtag, m_norm / Msol, rh_phys, fb, args.lam, W0)
+    else:
+        filenm = 'king_sc-%07d-%.2f-%s-%.2f-%.2f-%.3f_W0-%.1f' % (
+            N_tot, sfe, seedtag, m_norm / Msol, rh_phys, fb, W0)
 
     if fb > 0.0:
         for f in ['binary_nbody.dat', 'dat.10', 'mcluster.ini', 'mcluster.out', 'mcluster.err', 'single_nbody.dat']:

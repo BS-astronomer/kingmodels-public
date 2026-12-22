@@ -117,7 +117,9 @@ def main():
     fig, axes = plt.subplots(3, 1, figsize=(4.6, 8.2), sharex=True)
     w = rows[:, 0]
 
-    ax = axes[0]
+    # Panel order follows the text: the threshold (a) is cited first,
+    # then the chain behind it, geometry (b) and energy (c).
+    ax = axes[1]
     ax.plot(w, rows[:, 4], color='#2166ac', lw=1.8, label=r'$r_{\rm t}/r_{\rm h}$ (stars)')
     ax.plot(w, rows[:, 5] * 1.0, color='#b2182b', lw=1.8, ls='--',
             label=r'$r_{{\rm h,gas}}/r_{{\rm h,\star}}$')
@@ -125,27 +127,34 @@ def main():
     ax.set_ylabel('structural ratios')
     ax.legend(fontsize=9, loc='upper right')
     ax.set_ylim(0, 12)
-    ax.text(0.02, 0.9, '(a) geometry: gas-star segregation', transform=ax.transAxes, fontsize=9)
+    ax.set_yticks([2, 4, 6, 8, 10])     # no labels on the panel seams
+    ax.text(0.02, 0.9, '(b) geometry: gas-star segregation', transform=ax.transAxes, fontsize=9)
 
-    ax = axes[1]
+    ax = axes[2]
     ax.plot(w, rows[:, 2], color='#1b7837', lw=1.8)
     ax.axvline(rows[i_min, 0], color='0.75', lw=0.9, zorder=0)
+    ax.set_xlabel(r'King concentration $W_0$')
     ax.set_ylabel(r'gas harmfulness $\eta$')
-    ax.text(0.02, 0.9, '(b) energy: '
+    ax.text(0.02, 0.9, '(c) energy: '
             r'$\eta = W_{\rm sg}\,M_\star/(M_{\rm gas}\,|W_{\rm ss}|)$',
             transform=ax.transAxes, fontsize=9)
     ax.set_ylim(0, 1)
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8])
 
-    ax = axes[2]
-    ax.plot(w, rows[:, 1], color='k', lw=1.8, label=r'${\rm SFE}_{\rm crit}$')
+    ax = axes[0]
+    # Label the curve SFE_vir, not SFE_crit: the manuscript reserves
+    # SFE_crit for the dynamical N-body threshold, which this is an
+    # estimate of and not a measurement of. The internal column name
+    # stays sfe_crit so mechanism_summary.csv does not change.
+    ax.plot(w, rows[:, 1], color='k', lw=1.8, label=r'${\rm SFE}_{\rm vir}$')
     ax.plot(w, rows[:, 3], color='#e08214', lw=1.4, ls='--',
             label=r'$\eta/(\eta+2)$')
     ax.axvline(rows[i_min, 0], color='0.75', lw=0.9, zorder=0)
-    ax.set_xlabel(r'King concentration $W_0$')
     ax.set_ylabel('virial SFE threshold')
     ax.legend(fontsize=9, loc='upper right')
-    ax.text(0.02, 0.9, '(c) closure', transform=ax.transAxes, fontsize=9)
-    ax.set_ylim(0.1, 0.275)
+    ax.text(0.02, 0.9, '(a) closure', transform=ax.transAxes, fontsize=9)
+    ax.set_ylim(0.09, 0.275)     # 0.10 label clear of the seam
+    ax.set_yticks([0.10, 0.15, 0.20, 0.25])
 
     fig.subplots_adjust(hspace=0.0)      # panels flush: shared x-axis
     fig.savefig(OUTDIR + 'fig6_mechanism.pdf')

@@ -164,9 +164,10 @@ threshold density ρ_SF = 3π/(32G·t_SF²), i.e. a FIXED contrast
 *removal* (gas excluded from the potential — forbids the published
 low-SFE Dehnen configs, so disfavored) and *aperture* (r_SF defines
 where SFE is measured — compresses the threshold spread across profiles
-from a factor 11 to ~2). For King models removal raises the critical
-curve by 0.03–0.06 and moves the minimum to W0≈9.8; the
-non-monotonicity survives.
+from a factor 11 to ~2). For King models at the fiducial ε_ff = 0.01,
+removal leaves the minimum at W0≈9 and raises it only from 0.106 to
+0.108; at ε_ff = 0.05 it is 0.159 at W0≈10, and at 0.10 it is 0.252 at
+W0≈12.5 (stage 09, `m4_rsf_over_rt.csv`).
 
 *Numerical notes:* root-finding is done in t_sf space (monotone), taking
 the LAST increasing crossing — under truncation eSFE(t_sf) is U-shaped
@@ -292,6 +293,19 @@ enclosed-mass radii for rho_gas and rho_star+rho_gas at SFE =
 
 ---
 
+## 7b. `09_robustness_checks/` — numbers behind Tables 3 and 4
+
+`robustness_checks.py` (seconds to minutes, no Agama) varies the assumptions
+of the virial criterion: eSFE_surv(W0), gas profiles cut at r_t (Table 3),
+a gas envelope beyond r_t, r_SF/r_t at three eps_ff (Fig. 9b), and the
+extrema on a fine W0 grid. `m5_finiteN_threshold.py` (needs Agama) locates
+the frozen-DF threshold as a function of N (Table 4).
+`m8_df_iteration_checks.py` tests the starting point of the iteration and
+the single-pass threshold. `../08_rebuild_paper_figures/replot_fig9_truncation.py`
+draws the published Fig. 9 from the stored CSVs.
+
+---
+
 ## 8. `rebuild_paper_figures.py` — all presentation figures
 
 Regenerates ms Figs 2, 3, 4 (r_t-unit versions), 12 (twinx truncation),
@@ -360,7 +374,7 @@ MC vs continuum < 2% on the developed branch.
   k = sqrt(8/3pi)*eps_ff*t_SF enters), so a t_SF value is meaningless
   without its eps_ff convention. Tables made at eps_1 convert to eps_2 via
   t_SF * eps_1/eps_2. The generator now inverts SFE->t_SF internally with
-  its own --eff (default 0.05, the paper's fiducial) and self-checks the
+  its own --eff (default 0.01, the paper's fiducial) and self-checks the
   built model's actual SFE against the target, aborting on >0.005 mismatch
   -- legacy target_sfe_vs_tsf tables (e.g. from get_sfe_tsf.py at
   eps_ff=0.01) are no longer read and cannot corrupt the ICs.
@@ -378,7 +392,7 @@ there. Output: `df_positivity.csv`. Runtime ~1 h (each model needs a
 threshold bisection); not needed to rebuild any figure.
 
 `code/08_rebuild_paper_figures/build_published_continuum.py` -> `published_continuum.csv`
-(dense frozen-DF curve for Plummer and Dehnen gamma=0; feeds Fig. 7b). ~10 min.
+(dense frozen-DF curve for Plummer and Dehnen gamma=0; feeds Fig. 8b). ~10 min.
 
 ### Monte Carlo at N = 1e5 (the paper's single particle dataset)
 

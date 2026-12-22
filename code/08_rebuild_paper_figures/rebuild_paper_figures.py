@@ -27,7 +27,7 @@ if not hasattr(np, 'trapezoid'):
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib import cm, colors
+from matplotlib import cm, colors, ticker
 import sys
 sys.path.append('../01_king_sfe_analysis')
 from king_sfe_analysis import (king_model, gas_density, analyze, sweep,
@@ -72,7 +72,7 @@ def maybe(path):
 
 # ---------------- Fig 1 (ms Fig 1): density profiles, rh units --------
 # Half-mass-radius units (G = M_star = r_h = 1): these are the units of
-# the Paper I N-body campaign, which equates half-mass radii (fixed
+# the Paper II N-body campaign, which equates half-mass radii (fixed
 # lambda = r_h/r_J) across W_0 rather than tidal radii. The truncation
 # radius r_t/r_h now varies with W_0 and is drawn per model.
 def fig1():
@@ -97,6 +97,12 @@ def fig1():
     ax.plot([], [], color='0.3', lw=1.0, ls=(0, (1, 1)), label=r'$r_{\rm t}$')
     ax.set(xscale='log', yscale='log', xlim=(1e-2, 12), ylim=(1e-5, 1e3),
            ylabel=r'$\rho\;\;[M_\star\,r_{\rm h}^{-3}]$')
+    # The panels are flush (hspace=0), so this panel's bottom tick label
+    # would sit on top of the lower panel's "1.0". Drop the 1e-5 major
+    # tick and restore the log minor ticks that set_yticks would clear.
+    ax.set_yticks([1e-4, 1e-3, 1e-2, 1e-1, 1e0, 1e1, 1e2, 1e3])
+    ax.yaxis.set_minor_locator(
+        ticker.LogLocator(base=10.0, subs=np.arange(2, 10), numticks=100))
     ax.set_title(fr'global SFE $= {SFE0}$', fontsize=10)
     ax.legend(ncol=2, fontsize=8.0, loc='upper right')
     ax.text(0.02, 0.05, '(a)', transform=ax.transAxes, fontsize=10)
@@ -115,9 +121,15 @@ def fig1():
     ax2.text(0.02, 0.90, '(b)', transform=ax2.transAxes, fontsize=10)
     fig.tight_layout()
     fig.subplots_adjust(hspace=0.0)      # panels flush: shared x-axis
-    # colorbar spans BOTH panels so the two axes keep the same width
-    fig.colorbar(cm.ScalarMappable(norm=NORM, cmap=CMAP), ax=[ax, ax2],
-                 label=r'$W_0$', pad=0.02, fraction=0.06)
+    # The colorbar keys the W0 colours of the LOWER panel only, so it has to
+    # sit beside that panel. Reserve the space from both axes, which is what
+    # keeps them the same width, then shrink the colorbar itself down onto
+    # the lower panel.
+    cb = fig.colorbar(cm.ScalarMappable(norm=NORM, cmap=CMAP), ax=[ax, ax2],
+                      label=r'$W_0$', pad=0.02, fraction=0.06)
+    fig.canvas.draw()
+    p2, pc = ax2.get_position(), cb.ax.get_position()
+    cb.ax.set_position([pc.x0, p2.y0, pc.width, p2.height])
     save(fig, 'fig1_structure')
 
 
@@ -184,8 +196,9 @@ def fig12():
     # panels share BOTH axes: with the SFE convention fixed once in the text
     # (total for King, SFE_10 for the published families) the abscissa is
     # simply SFE in both, so they can sit flush.
-    fig, (ax, axp) = plt.subplots(2, 1, figsize=(4.6, 5.6),
-                                  sharex=True, sharey=True)
+    # y is not shared so that each panel can drop the tick label that would
+    # touch the other panel's at the flush seam (0.0 above, 1.0 below).
+    fig, (ax, axp) = plt.subplots(2, 1, figsize=(4.6, 5.6), sharex=True)
 
     # ---- (a) King family: all four W0 on one axes ----
     for w in [3.0, 6.0, 9.0, 12.0]:
@@ -216,6 +229,7 @@ def fig12():
     ax.plot([], [], 'o', color='0.3', ms=3.0, label=r'MC, $N=10^5$')
     ax.set(xlim=(0, 0.72), ylim=(-0.03, 1.03),
            ylabel=r'bound fraction $F_{\rm b}$')
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
     ax.legend(fontsize=7.5, ncol=2, loc='lower right')
     ax.text(0.02, 0.92, '(a) King family', transform=ax.transAxes, fontsize=9)
 
@@ -239,8 +253,9 @@ def fig12():
     axp.plot([], [], 'o', color='0.3', ms=3.5, label='frozen-DF MC')
     axp.plot([], [], 's', color='0.3', ms=4.5, mfc='none',
              label=r'$N$-body (published)')
-    axp.set(xlim=(0, 0.72), xlabel='SFE',
+    axp.set(xlim=(0, 0.72), ylim=(-0.03, 1.03), xlabel='SFE',
             ylabel=r'bound fraction $F_{\rm b}$')
+    axp.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
     axp.legend(fontsize=7.5, loc='lower right')
     axp.text(0.02, 0.92, '(b) published families', transform=axp.transAxes,
              fontsize=9)

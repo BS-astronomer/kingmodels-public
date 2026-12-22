@@ -1,30 +1,32 @@
-# Gas–star segregation and the resilience of King-family clusters to gas expulsion
+# Survival of King-family star clusters after gas expulsion. I. Gas–star segregation and a semi-analytic threshold
 
 Manuscript, figures, analysis code and data tables for
 
-> B. Shukirgaliyev, *Gas–star segregation and the resilience of King-family
-> clusters to gas expulsion: a semi-analytic study*, submitted to
-> Astronomy & Astrophysics.
+> B. Shukirgaliyev, A. Bissekenov, M. Kalambay, P. Berczik, *Survival of
+> King-family star clusters after gas expulsion. I. Gas–star segregation and a
+> semi-analytic threshold*, to be submitted to Astronomy & Astrophysics.
 
-Everything needed to rebuild every figure and number in the paper is here.
+The code and data tables here rebuild every figure in the paper.
 
 ## What is in the paper
 
 For a King-model cluster whose stars form with a centrally peaked star
-formation efficiency, the residual gas ends up more extended than the stars.
-How damaging that gas is when it is expelled is set by a single dimensionless
-parameter, the gas harmfulness `eta`, and `eta` is minimised near `W0 ~ 8-9`
-because the King structural ratio `r_t/r_h` peaks there. The predicted
-survivability is therefore **non-monotonic in concentration** — that ordering,
-rather than any absolute threshold, is the falsifiable result.
+formation efficiency (SFE), the residual gas ends up more extended than the
+stars. How damaging that gas is when it is expelled is set by a single
+dimensionless parameter, the gas harmfulness `eta`. The paper estimates the
+SFE needed to survive instantaneous gas expulsion in two independent ways:
 
-Two static estimators are computed and kept carefully distinct:
+| symbol | what it is | result |
+|---|---|---|
+| `SFE_vir` | global SFE at which the post-expulsion effective SFE reaches an adopted `eSFE_surv = 1/3` | non-monotonic in `W0`, minimum about 0.11 near `W0 = 9` |
+| `SFE_DF`  | global SFE at which the frozen distribution function retains a bound fraction `F_b = 0.02` | falls from 0.30 at `W0 = 3` to 0.05 at `W0 = 9`, then stays near 0.02 beyond `W0 = 12` |
+| `SFE_crit`| the dynamical threshold of a live cluster | **not computed here**, it needs direct N-body simulations |
 
-| symbol | what it is |
-|---|---|
-| `SFE_vir` | global SFE at which the post-expulsion virial ratio reaches an adopted `eSFE_surv = 1/3` |
-| `SFE_DF`  | global SFE at which the frozen distribution function retains a bound fraction `F_b = 0.02` |
-| `SFE_crit`| the dynamical threshold of a live cluster — **not computed here**; the companion N-body campaign measures it |
+Both criteria predict that survivability improves steeply from `W0 = 3` to
+`9`. The threshold ratio between these two models, about 2 for the virial and
+6 for the frozen-DF criterion, tells them apart. The optimum near `W0 = 9`
+belongs to the virial criterion with a constant `eSFE_surv`. Whether it is
+real needs a model on the rising branch (`W0 = 12-15`).
 
 ## Layout
 
@@ -51,10 +53,12 @@ expensive distribution-function work:
 ```bash
 cd code/08_rebuild_paper_figures && python3 rebuild_paper_figures.py
 cd code/04_adams_df_boundfraction && python3 plot_df_figures.py
+cd code/08_rebuild_paper_figures && python3 replot_fig9_truncation.py
 ```
 
 `code/REPRODUCTION_GUIDE.md` gives the full stage order and the cost of each,
-and `code/build.sh` runs the whole pipeline end to end. The expensive parts —
+and `code/build.sh` runs stages 01-08 end to end. The robustness checks
+behind Tables 3 and 4 and Fig. 9b are in `code/09_robustness_checks/`. The expensive parts —
 the frozen-DF sweep (hours) and the N = 1e5 Monte Carlo grid (~3 h) — are only
 needed if the distribution-function machinery itself changes; their outputs are
 committed.
@@ -79,5 +83,4 @@ the archived release as well:
     doi:10.5281/zenodo.22647121
 
 That is the *concept* DOI: it always resolves to the newest archived
-version. Cite `10.5281/zenodo.22647123` instead if you need to pin the
-exact release accompanying the submitted manuscript.
+version. To pin one release, use the version DOI shown on its Zenodo page.

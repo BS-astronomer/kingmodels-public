@@ -113,7 +113,7 @@ def plot_fig11(csv='fig11_plotdata.csv', with_mc=True,
                     mfc='none' if cens else col, mec=col, zorder=8)
         ax.axvline(xo, color=col, lw=0.6, ls=':', alpha=0.35, zorder=0)
     ax.plot([], [], 'x', color='0.35', ms=MS + 2, mew=MEW, ls='none',
-            label=r'virial ($e{\rm SFE}_{\rm c}=1/3$)')
+            label=r'virial ($e{\rm SFE}_{\rm surv}=1/3$)')
     ax.plot([], [], 'o', color='0.35', ms=MS, mfc='none', mew=MEW, ls='none',
             label='frozen DF, continuum')
     if with_mc:
@@ -134,7 +134,7 @@ def plot_fig11(csv='fig11_plotdata.csv', with_mc=True,
            xlim=(-4.8, 20.5), ylim=(0, 0.36))
     labs = [PUB_ORD[xo][1] for xo in sorted(PUB_ORD)]
     xp = sorted(PUB_ORD)
-    w_ticks = [0, 5, 10, 15, 20]
+    w_ticks = [5, 10, 15, 20]          # no '0': it would crowd the 'P' label
     ax.set_xticks(list(xp) + w_ticks)
     ax.set_xticklabels(labs + [str(t) for t in w_ticks])
     for t in ax.get_xticklabels()[:len(labs)]:

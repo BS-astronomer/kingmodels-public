@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: >-
-  Gas-star segregation and the resilience of King-family clusters
-  to gas expulsion: analysis code and data
+  Survival of King-family star clusters after gas expulsion. I.
+  Gas-star segregation and a semi-analytic threshold: analysis code and data
 message: >-
   If you use this software or the data tables, please cite the
   accompanying paper.
@@ -25,11 +25,17 @@ keywords:
 preferred-citation:
   type: article
   title: >-
-    Gas-star segregation and the resilience of King-family clusters
-    to gas expulsion: a semi-analytic study
+    Survival of King-family star clusters after gas expulsion. I.
+    Gas-star segregation and a semi-analytic threshold
   authors:
     - family-names: Shukirgaliyev
       given-names: Bekdaulet
       orcid: https://orcid.org/0000-0002-4601-7065
+    - family-names: Bissekenov
+      given-names: Abylay
+    - family-names: Kalambay
+      given-names: Mukhagali
+    - family-names: Berczik
+      given-names: Peter
   journal: Astronomy & Astrophysics
   year: 2026

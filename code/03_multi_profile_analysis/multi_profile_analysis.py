@@ -300,6 +300,8 @@ def part1b_cross_profile(threshold_results):
               + f"{thr:>10.4f}{e_thr:>11.3f}" + ("  (upper lim)" if cens else ""))
 
     ax.set(xlim=(0, 0.5), ylim=(0, 1), ylabel=r'$e$SFE')
+    # flush panels: drop the 0.0 label so it does not sit on panel (b)'s top one
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
     ax.legend(fontsize=7.5, loc='lower right', ncol=2)
     ax.text(0.02, 0.92, '(a)', transform=ax.transAxes, fontsize=10)
     axb.axhline(1.0, color='0.6', ls=':', lw=1.2)
@@ -432,7 +434,8 @@ def part2_universality(threshold_results=None):
               f"{sfe_glob:>11.4f}{res['esfe']:>11.3f}{f_core:>15.3f}")
 
     ax.axhline(1.0 / 3.0, color='0.5', ls=':', lw=1.2)
-    ax.text(0.02, 1.0 / 3.0 - 0.05, r'$e{\rm SFE}(<r)=1/3$', fontsize=8,
+    # x = 0.50 is the one stretch below the line that no curve crosses
+    ax.text(0.50, 1.0 / 3.0 - 0.05, r'$e{\rm SFE}(<r)=1/3$', fontsize=8,
             color='0.35')
     ax.set(xlabel=r'enclosed stellar mass fraction $M_\star(<r)/M_\star$',
            ylabel=r'cumulative $e{\rm SFE}(<r)$', xlim=(0, 1), ylim=(0, 1.02))
@@ -464,7 +467,10 @@ def _crit_trunc_at_eps(model, eps, target=1.0 / 3.0):
         Wsg = np.trapezoid(rho_s * M_g * x, x)
         return Wss / (Wss + Wsg), 1.0 / (1.0 + M_g[-1])
 
-    grid = np.logspace(-1.5, 4.5, 200)
+    # The upper end must reach t_sf ~ 1e7: at eps_ff = 0.01 the concentrated
+    # models (W0 >= 13) cross eSFE = 1/3 only beyond 1e4.5, and a shorter
+    # grid silently returned NaN there, cutting the Fig. 9b curves short.
+    grid = np.logspace(-1.5, 7.5, 450)
     vals = [esfe_and_sfe(t) for t in grid]
     e = np.array([v[0] for v in vals]); f = np.array([v[1] for v in vals])
     ok = np.isfinite(e)
