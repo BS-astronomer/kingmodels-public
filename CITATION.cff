@@ -11,8 +11,27 @@ authors:
     given-names: Bekdaulet
     orcid: https://orcid.org/0000-0002-4601-7065
     affiliation: >-
-      Nazarbayev University, Department of Physics; Energetic Cosmos
-      Laboratory, Nazarbayev University; Fesenkov Astrophysical Institute
+      Department of Physics, Nazarbayev University;
+      Energetic Cosmos Laboratory, Nazarbayev University;
+      Heriot-Watt University International Campus, K. Zhubanov Aktobe Regional University
+  - family-names: Bissekenov
+    given-names: Abylay
+    orcid: https://orcid.org/0009-0003-4608-2611
+    affiliation: >-
+      Energetic Cosmos Laboratory, Nazarbayev University;
+      Heriot-Watt University International Campus, K. Zhubanov Aktobe Regional University
+  - family-names: Kalambay
+    given-names: Mukhagali
+    orcid: https://orcid.org/0000-0002-0570-7270
+    affiliation: >-
+      Heriot-Watt University International Campus, K. Zhubanov Aktobe Regional University;
+      Fesenkov Astrophysical Institute
+  - family-names: Berczik
+    given-names: Peter
+    orcid: https://orcid.org/0000-0003-4176-152X
+    affiliation: >-
+      Main Astronomical Observatory, National Academy of Sciences of Ukraine;
+      Fesenkov Astrophysical Institute
 repository-code: https://github.com/BS-astronomer/kingmodels-public
 doi: 10.5281/zenodo.22647121
 license: MIT
@@ -33,9 +52,12 @@ preferred-citation:
       orcid: https://orcid.org/0000-0002-4601-7065
     - family-names: Bissekenov
       given-names: Abylay
+      orcid: https://orcid.org/0009-0003-4608-2611
     - family-names: Kalambay
       given-names: Mukhagali
+      orcid: https://orcid.org/0000-0002-0570-7270
     - family-names: Berczik
       given-names: Peter
+      orcid: https://orcid.org/0000-0003-4176-152X
   journal: Astronomy & Astrophysics
   year: 2026
