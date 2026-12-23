@@ -44,9 +44,8 @@
 \subtitle{I. Gas--star segregation and a semi-analytic threshold}
 \titlerunning{Survival of King-family clusters after gas expulsion. I.}
 \authorrunning{Shukirgaliyev et al.}
-\author{Bekdaulet~Shukirgaliyev\inst{1,2,3}\thanks{ORCID:
-0000-0002-4601-7065}
-\and Abylay Bissekenov\inst{2,3} \and Mukhagali~Kalambay\inst{3,4} \and Peter~Berczik\inst{5,4}}
+\author{Bekdaulet~Shukirgaliyev\inst{1,2,3}\thanks{Corresponding author}
+\and Abylay Bissekenov\inst{2,3} \and Mukhagali~Kalambay\inst{3,4} \and Peter~Berczik\inst{5,4}\thanks{Corresponding author}}
 
 \institute{Department of Physics, Nazarbayev University, 53 Kabanbay Batyr ave., Astana, Kazakhstan\\
 \email{bekdaulet.shukirgaliyev@nu.edu.kz}
@@ -56,7 +55,7 @@ Heriot-Watt University International Campus, K. Zhubanov Aktobe Regional Univers
 \and 
 Fesenkov Astrophysical Institute, 23 Observatory str., Almaty, Kazakhstan
 \and
-Main Astronomical Observatory, National Academy of Sciences of Ukraine, 27 Akademika Zabolotnoho St, 03143 Kyiv, Ukraine
+Main Astronomical Observatory, National Academy of Sciences of Ukraine, 27 Akademika Zabolotnoho St, 03143 Kyiv, Ukraine \email{berczik@mao.kiev.ua}
     }
 
 \date{Received ; accepted }
@@ -113,14 +112,14 @@ A young star cluster is born inside the gas that made it. When feedback
 drives that residual gas away, the cluster loses part of its binding
 potential and may dissolve. How much star formation is needed for it to
 survive is a long-standing problem of cluster dynamics
-\citep{Hills1980,Lada2003,BoilyKroupa2003a,BaumgardtKroupa2007}.
+\citep{Hills1980,Lada1984,GeyerBurkert2001,Kroupa2001,Lada2003,BoilyKroupa2003a,BaumgardtKroupa2007}.
 
 The classical answer assumes that the stars and the gas share the same
 density profile. The instantaneous-loss virial argument then requires a
 global star formation efficiency of $\sfe>0.5$ for the remnant to stay
 bound. Direct $N$-body experiments lower this to $\sfe\simeq0.33$,
 because the cluster re-virializes and keeps a bound core
-\citep{BoilyKroupa2003a,BoilyKroupa2003b,BaumgardtKroupa2007}. The
+\citep{BoilyKroupa2003a,BoilyKroupa2003b,GoodwinBastian2006,BaumgardtKroupa2007}. The
 efficiencies inferred for real embedded clusters are typically well
 below that value \citep{Lada2003,Higuchi2009,Evans2009,Murray2011,Rawat2025}. Thus, the identical-profile picture predicts that
 almost every cluster should dissolve. This contradicts the observed population of
@@ -137,7 +136,9 @@ the combined star--gas potential. That is the construction we adopt
 in this paper. He added an untruncated isothermal gas halo of free
 amplitude and found substantial survival well below the classical
 threshold. Later $N$-body surveys with static gas potentials
-\citep{Adams2006,ProszkowAdams2009} confirmed the picture. What these
+\citep{Adams2006,ProszkowAdams2009} confirmed the picture. Survival also
+depends on the dynamical state and the substructure of the stars at the
+moment of expulsion \citep{Goodwin2009,Smith2011,Farias2015,Farias2018}. What these
 models left open is the \emph{origin} of the gas--star density contrast.
 The gas profile and its normalization were free parameters rather than
 consequences of the star formation process.
@@ -157,8 +158,7 @@ formed this way survive instantaneous gas expulsion down to
 $\sfe\simeq0.15$, an effective SFE (Sect.~\ref{sec:esfe}) of
 $\simeq0.32$. The result is insensitive to the Galactic tide
 \citep{Shukirgaliyev2019}. Evolved models of this set have since been used to make mock
-observations for direct comparison with observed open clusters
-\citep{Kalambay-Mock} and to train a supervised machine-learning method
+observations for direct comparison with observed open clusters \citep{Kalambay-Mock} and to train a supervised machine-learning method
 of cluster membership determination \citep{Bissekenov-AA-2024}. In \citet[hereafter
 S21]{Shukirgaliyev2021} we extended this to \citet{Dehnen1993} profiles,
 sampling $\gamma=0$ to $2.5$ in steps of $0.5$. Their survivability
@@ -203,12 +203,14 @@ clumps. Second, and more basic, the Plummer and Dehnen profiles are
 spatially infinite, and their residual gas piles up far outside the
 stars: divergently so for the Dehnen models, and with a slowly
 converging $R^{-1/3}$ tail for Plummer. The ``global'' SFE is therefore
-not a single number but a function of the measurement aperture. S17 and
-S21 defined it within ten scale radii, and S21 also quoted it
-within the Jacobi radius. In addition, real embedded clusters are routinely
-described by King models \citep{King1966}. They are also a standard
+not a single number but a function of the measurement aperture. In S17 and
+S21 we defined it within ten scale radii, and in S21 we also quoted it
+within the Jacobi radius. In addition, real clusters are routinely
+described by King profiles \citep{King1966}, from the Orion Nebula Cluster
+\citep{HillenbrandHartmann1998} to the open clusters of the solar
+neighborhood \citep{Piskunov2007}. King models are also a standard
 choice of initial conditions in direct $N$-body simulations of star
-clusters \citep[e.g.][]{BaumgardtMakino2003,FujiiHori2019,Bissekenov-AA-2025,Bissekenov-APJL-2026,Kalambay-2026,Kalambay-EPTJ-2026},
+clusters \citep[e.g.][]{PortegiesZwart2001,BaumgardtMakino2003,Lamers2010,FujiiHori2019,Bissekenov-AA-2025,Bissekenov-APJL-2026,Kalambay-2026,Kalambay-EPTJ-2026,Amiri2026},
 and the forthcoming $N$-body campaign adopts them.
 
 This paper builds a King-family initial-condition set, and is
@@ -506,8 +508,8 @@ here are not all finite. For the King models, both components are
 truncated at $\rtid$, so the global SFE
  is measured at that edge
 (Sect.~\ref{sec:gas}). The published Plummer
-and Dehnen models are spatially infinite, and we follow S17 and S21 in
-measuring their SFE within ten scale radii, $\sfe_{10}$. Throughout the
+and Dehnen models are spatially infinite, and, as in S17 and S21, we
+measure their SFE within ten scale radii, $\sfe_{10}$. Throughout the
 paper we write simply $\sfe$, meaning the total value for King models
 and $\sfe_{10}$ for the published families. Axes and tables are
 labeled accordingly, and we flag the distinction again only where the
@@ -588,13 +590,13 @@ With the King machinery in hand, we can place its predicted thresholds on
 the same axes as the published Plummer (S17) and Dehnen (S21) results.
 Before doing so, we check the implementation. Table~\ref{tab:validation}
 lists the $\esfe$ computed here at each published $N$-body threshold. It
-reproduces the value quoted in those papers to within a few percent. Those
-published values were obtained with the same virial formula and the same
+reproduces the values we quoted in S17 and S21 to within a few percent. We
+obtained those values with the same virial formula and the same
 \citet{Parmentier2013} gas model, so the agreement checks our
 implementation, not the virial criterion itself.
 
-Two conventions matter in that comparison. First, S17 and S21 measured
-the global SFE of their infinite-extent profiles within ten scale radii ($\sfe_{10}$), and we follow them. The aperture is part of the definition:
+Two conventions matter in that comparison. First, in S17 and S21 we measured
+the global SFE of these infinite-extent profiles within ten scale radii ($\sfe_{10}$), and we do the same here. The aperture is part of the definition:
 the residual gas of these profiles extends far beyond ten scale radii,
 so a larger aperture gives a lower SFE for the same cluster.
 Second, the
@@ -850,10 +852,7 @@ profiles.}
 \label{sec:df}
 %-------------------------------------------------------------------
 
-The virial statistic of Sect.~\ref{sec:esfe} characterizes the cluster
-as a whole. As Sect.~\ref{sec:crossprofile} showed, it cannot by itself
-account for the survival of centrally concentrated models at low global
-$\esfe$. We also compute the bound fraction directly from the
+ We compute the bound fraction directly from the
 stellar distribution function (DF), following \citet{Adams2000} and
 \citet{BoilyKroupa2003a}. Instead of asking whether the cluster is
 bound on average, this asks star by star which ones can escape. Like the virial criterion, this is a static estimator
@@ -1147,8 +1146,10 @@ calculation; points, mean $\pm$ standard deviation over $150$
 realizations of $N=10^5$ particles; the abscissa is the total SFE in (a)
 and $\sfe_{10}$ in (b).
 \emph{(a)} King family (Sect.~\ref{sec:mc}).
-\emph{(b)} The two published families with $N$-body measurements, whose
-results are the open squares (Sect.~\ref{sec:nbodyvalid}).}
+\emph{(b)} The two published families with $N$-body measurements
+(Sect.~\ref{sec:nbodyvalid}). Open squares are the S21 runs in a
+Galactic tidal field with stellar evolution, open diamonds the isolated
+single-mass Plummer runs of S17 without stellar evolution.}
 \label{fig:validation}
 \end{figure}
 
@@ -1166,15 +1167,13 @@ simulated SFE, and their thresholds agree to within two percent ($0.193$
 against $0.192$ for Plummer, $0.158$ against $0.155$ for Dehnen
 $\gamma=0$). This rules out sampling noise and the marginal-branch
 sensitivity of Sect.~\ref{sec:mc} as explanations for the offset from
-the $N$-body points. The natural remaining candidate is the physics the
-frozen distribution function omits, although the comparison alone cannot
-exclude residual differences in the initial conditions or in how bound
-mass is measured. The two calculations agree less well only for Dehnen
+the $N$-body points. The two calculations agree less well only for Dehnen
 $\gamma=2$, where $F_{\rm b}$ rises gradually and the thresholds are
 $0.009$ and $0.005$, so that value is indicative only.
 
-Second, the separation from the $N$-body points is systematic, and it
-changes sign at the threshold. Below the threshold, the frozen DF
+Second, the separation from the S21 runs, which include a tidal field
+and stellar evolution, is systematic, and it changes sign at the
+threshold. Below the threshold, the frozen DF
 dissolves clusters that survive in the simulations. At
 $\sfe_{10}=0.17$, for instance, the Plummer runs retain
 $F_{\rm b}\simeq0.2$ where both frozen-DF estimates give zero. Above the
@@ -1184,24 +1183,34 @@ nearly constant $+0.13$--$+0.19$ across $\sfe_{10}=0.28$--$0.66$ for
 Dehnen $\gamma=0$. These come from a dedicated Monte Carlo comparison at
 the published $N$-body SFE values (Fig.~\ref{fig:validation}).
 
-Both signs share one origin. The frozen DF holds the stars at fixed
-positions and lets the potential shallow as members are removed, so it
-misses revirialization entirely. Part of the offset may also be
-definitional. The $N$-body bound fractions were measured after violent
-relaxation and in a Galactic tidal field, whereas the frozen DF treats an isolated cluster at
-the instant of expulsion with $F_{\rm b}<0.02$ as its survival cut. We
-have not separated the two contributions, so the offsets quoted here
-bound the missing dynamics from above. Revirialization lets a marginal cluster
-re-form a bound core, which accounts for the survivors missing below the
-threshold. It also imposes further mass loss on a cluster that does
-survive, which accounts for the excess above the threshold. The
-corresponding thresholds are $1.3$ and $1.8$ times the measured
+The two signs have different origins. The excess above the threshold is
+largely a matter of definition. The S21 runs have a stellar mass
+spectrum and stellar evolution, and their $F_{\rm b}$ is the mass within
+the Jacobi radius at $20$\,Myr divided by the initial stellar mass.
+Stellar mass loss therefore lowers $F_{\rm b}$ even if no star escapes.
+It removes about $14$--$16$\,\% of the initial mass by $20$\,Myr, the
+exact value depending weakly on whether supernova remnants receive natal
+kicks (none in S17, included in S21). Scaling the frozen-DF values
+accordingly reduces the excess to between $+0.08$ and $+0.12$ for Plummer
+and between $+0.04$ and $+0.07$ for Dehnen $\gamma=0$. The isolated
+single-mass Plummer runs of S17, which have no stellar evolution, give a
+direct test. They retain $F_{\rm b}\simeq0.52$, $0.73$, $0.84$ and $0.90$
+at $\sfe_{10}=0.20$, $0.25$, $0.30$ and $0.35$, against $0.48$, $0.76$,
+$0.87$ and $0.92$ for the frozen DF (Fig.~\ref{fig:validation}b). We
+attribute the remaining excess to the tidal field, the mass spectrum and
+the way bound mass is measured.
+
+The deficit below the threshold is dynamical. The isolated runs still
+retain $F_{\rm b}\simeq0.18$ at $\sfe_{10}=0.15$, where the frozen DF
+gives zero. The frozen DF holds the stars at fixed positions, so it
+misses the revirialization that lets a marginal cluster re-form a bound
+core. The corresponding thresholds are $1.3$ and $1.8$ times the measured
 $N$-body values for Plummer and Dehnen $\gamma=0$ respectively.
 
 \subsection{Why the frozen estimate is discontinuous}
 \label{sec:bistable}
 
-Underlying both signs is a structural property of the frozen estimate.
+Underlying the deficit is a structural property of the frozen estimate.
 It is bistable, and the live system is not.
 
 The origin is the self-consistency of Sect.~\ref{sec:dfmethod}. We ask
@@ -1251,8 +1260,9 @@ fully formed remnant.
 
 Thus, the correction is not a single number. It depends on the profile
 and on which side of the threshold one sits, exactly as the
-non-universality of Sect.~\ref{sec:crossprofile} would suggest. We quote the frozen-DF results as what they are, namely an upper
-bound on the surviving mass of a surviving cluster, and an empirical
+non-universality of Sect.~\ref{sec:crossprofile} would suggest. We quote the frozen-DF results as what they are, namely a
+close estimate of the surviving mass of a surviving cluster before
+stellar mass loss, and an empirical
 upper estimate of the critical SFE calibrated on the published
 comparison rather than proved. We expect the $N$-body thresholds of
 Paper~II to fall below the Monte Carlo values of Sect.~\ref{sec:mc}, by a
@@ -1311,27 +1321,25 @@ and $0.29$ at $0.10$. The non-monotonicity survives the
 truncation only at small $\effE$. At $\effE=0.10$ a non-monotonic curve
 remains, but with a different shape.
 
-For the published families, the same sweep sets the minimum reachable
-$\sfe_{10}$ under the removal flavor defined below. For
-$(\effE=0.01,\,0.05,\,0.10)$ it is $(0.026,\,0.123,\,0.228)$ for
-Plummer, $(0.029,\,0.136,\,0.253)$ for Dehnen $\gamma=0$,
-$(0.033,\,0.153,\,0.280)$ for $\gamma=1$ and $(0.041,\,0.185,\,0.329)$
-for $\gamma=2$.
-
 Two implementations must be distinguished. In the \emph{removal}
 flavor, gas beyond $\rsf$, the radius where
 $\rho_{\rm g}=\rho_{\rm SF}$, is excluded from the potential entirely.
 This has a useful side effect for the Dehnen models of S21, whose total
 gas mass otherwise diverges as $r^{1/3}$, since Eq.~(\ref{eq:trunc})
-provides a physical regularization. The reachable $\sfe_{10}$ then has a
-minimum of $0.029$, $0.033$ and $0.041$ for $\gamma=0,1,2$. The Dehnen
-$\gamma=0$ threshold, $\sfe_{10}=0.090$, is comfortably above this floor
-and is realizable. Only the two $\gamma\ge1$ cases lie below
-it, and both are censored upper limits. At the legacy $\effE=0.05$ the
-floors rise to $0.123$--$0.185$. That forbids the three Dehnen
-configurations, but it still leaves the Plummer threshold,
-$\sfe_{10}=0.150$, above its floor of $0.123$. Only at $\effE=0.10$ is
-every published configuration excluded.
+provides a physical regularization.
+
+Removal also sets a floor on the SFE. A shorter $\tsf$ leaves more
+gas unconverted, which lowers $\sfe_{10}$, but it also shrinks $\rsf$ and
+removes more of the outer gas, which raises it. The global SFE therefore
+has a minimum as a function of $\tsf$, and the truncated model cannot
+reach a lower value. At $\effE=0.01$ this floor is $\sfe_{10}=0.026$ for
+Plummer and $0.029$, $0.033$ and $0.041$ for Dehnen $\gamma=0,1,2$. The
+measured thresholds of Plummer ($0.150$) and Dehnen $\gamma=0$ ($0.090$)
+lie well above it. Only the two $\gamma\ge1$ cases lie below it, and both
+are censored upper limits. At $\effE=0.05$ the floor rises to $0.123$,
+$0.136$, $0.153$ and $0.185$ in the same order, so only the Plummer
+threshold remains reachable. At $\effE=0.10$ it is $0.228$ or higher, and
+none of the published thresholds can be reached.
 
 In the \emph{aperture} flavor, the dynamics retain the full gas
 distribution, and $\rsf$ only bounds the region within which the clump
@@ -1404,7 +1412,7 @@ What the published families do establish is one-sided. Wherever the
 $N$-body threshold is measured rather than censored, it lies below the
 frozen-DF value. This holds for Plummer ($0.150$ against $0.193$) and
 for Dehnen $\gamma=0$ ($0.090$ against $0.158$), and also for the
-$\gamma=1$ upper limit. Only the $\gamma=2$ limit is uninformative. We
+$\gamma=1$ upper limit. We
 therefore expect the King $N$-body thresholds to fall below their
 frozen-DF values as well.
 
@@ -1443,7 +1451,9 @@ Three model assumptions deserve scrutiny.
 The first is instantaneous expulsion. Coupled simulations find
 feedback-driven expulsion to proceed on roughly a clump free-fall time
 \citep{Li2019}, which is dynamically close to the impulsive limit
-\citep{BaumgardtKroupa2007}. \citet{Fujii2021c} compared star-by-star
+\citep{BaumgardtKroupa2007}. The most compact massive clusters may be an
+exception, since feedback may fail to expel their gas that early
+\citep{Krause2016}. \citet{Fujii2021c} compared star-by-star
 cluster formation against the instantaneous star formation and gas
 expulsion of \citet{FujiiPZ2016} and concluded that the simplified
 treatment is sufficient for the dynamical evolution of clusters after
@@ -1491,7 +1501,9 @@ emergent structure, even where its formation mechanism is idealized.
 Dynamical relaxation erases the stellar substructure inherited from the
 cloud within $\sim$$2.5$ free-fall times \citep{Akhmetali2026}, which is
 consistent with treating the cluster as a smooth centrally concentrated
-system by the time of gas expulsion.
+system by the time of gas expulsion. Direct $N$-body models of gas-free
+King clusters with initial fractality likewise lose their substructure
+within a few Myr \citep{Amiri2026}.
 
 The concentration of the emergent cluster is, however, sensitive to
 early feedback physics. Including protostellar jets in otherwise
@@ -1577,7 +1589,7 @@ refinement for future work.
 
 A second lesson of the same kind, and a more practical one, emerged in
 Sect.~\ref{sec:crossprofile}. Quoted SFE values depend materially on the
-measurement aperture. S17 measured the SFE within ten scale radii, the
+measurement aperture. In S17 we measured the SFE within ten scale radii, the
 S21 thresholds required an explicit $\sfe_{\rm J}\rightarrow\sfe_{10}$
 conversion, and the King values of this paper are measured at the
 stellar edge (Sect.~\ref{sec:gas}). Comparisons of star
@@ -1613,8 +1625,8 @@ Fig.~\ref{fig:validation} are quantitative initial-condition-level
 references. They are verified against $N=10^5$ realizations to better
 than one percent for $W_0=3,9,12$ and a few percent for $W_0=6$.
 Systematic deviations of the $N$-body results from these curves measure
-the combined effect of violent relaxation and of the differences in how
-bound mass is defined (Sect.~\ref{sec:nbodyvalid}).
+the combined effect of violent relaxation, stellar mass loss, the tidal
+field and the differences in how bound mass is defined (Sect.~\ref{sec:nbodyvalid}).
 (5)~One further check applies to the initial-condition pipeline itself.
 In the half-mass-radius units the campaign actually uses
 ($G=M_\star=r_{\rm h}=1$, with $\lambda\equiv r_{\rm h}/R_{\rm J}=0.05$ held

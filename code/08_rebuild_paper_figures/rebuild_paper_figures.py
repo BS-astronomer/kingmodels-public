@@ -250,9 +250,17 @@ def fig12():
                          ms=3.5, capsize=2, lw=1, mec='0.25', mew=0.5, zorder=3)
             axp.errorbar(d[:, 0], d[:, 3], yerr=d[:, 4], fmt='s', color=col,
                          ms=4.5, mfc='none', capsize=2, lw=1, zorder=4)
+    # isolated single-mass Plummer runs of S17, without stellar evolution
+    iso = maybe('s17_isolated_plummer.csv')
+    if iso is not None:
+        axp.plot(iso[:, 0], iso[:, 1], 'D', color=PC[0][0], ms=4.5,
+                 mfc='none', mew=1.0, zorder=5)
     axp.plot([], [], 'o', color='0.3', ms=3.5, label='frozen-DF MC')
+    if iso is not None:
+        axp.plot([], [], 'D', color=PC[0][0], ms=4.5, mfc='none',
+                 label=r'$N$-body, isolated (S17)')
     axp.plot([], [], 's', color='0.3', ms=4.5, mfc='none',
-             label=r'$N$-body (published)')
+             label=r'$N$-body, tidal field (S21)')
     axp.set(xlim=(0, 0.72), ylim=(-0.03, 1.03), xlabel='SFE',
             ylabel=r'bound fraction $F_{\rm b}$')
     axp.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
